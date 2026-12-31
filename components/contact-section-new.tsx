@@ -2,13 +2,14 @@
 
 import { Mail, Phone, MapPin, Send } from 'lucide-react'
 import { useState } from 'react'
-import { contactData } from '@/lib/portfolio-data'
+import { contactData, portfolioContent } from '@/lib/portfolio-data'
 
 interface ContactSectionProps {
   data?: typeof contactData
+  labels?: (typeof portfolioContent)['vi']['ui']['contact']
 }
 
-export function ContactSection({ data = contactData }: ContactSectionProps) {
+export function ContactSection({ data = contactData, labels = portfolioContent.vi.ui.contact }: ContactSectionProps) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,7 +25,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
   return (
     <div className="space-y-6 md:space-y-8">
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Liên hệ</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">{labels.heading}</h2>
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
       </div>
 
@@ -47,7 +48,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
             <Mail className="w-5 h-5 md:w-6 md:h-6 text-accent" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">Email</h3>
+            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">{labels.email}</h3>
             <a
               href={`mailto:${data.email}`}
               className="text-sm md:text-base text-foreground hover:text-accent transition-colors font-medium truncate block"
@@ -62,7 +63,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
             <Phone className="w-5 h-5 md:w-6 md:h-6 text-accent" />
           </div>
           <div>
-            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">Phone</h3>
+            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">{labels.phone}</h3>
             <a
               href={`tel:${data.phone.replace(/\s/g, '')}`}
               className="text-sm md:text-base text-foreground hover:text-accent transition-colors font-medium"
@@ -77,7 +78,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
             <MapPin className="w-5 h-5 md:w-6 md:h-6 text-accent" />
           </div>
           <div>
-            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">Location</h3>
+            <h3 className="text-xs md:text-sm font-medium text-muted-foreground mb-1">{labels.location}</h3>
             <p className="text-sm md:text-base text-foreground font-medium">{data.location}</p>
           </div>
         </div>
@@ -87,7 +88,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-              Full Name
+              {labels.fullName}
             </label>
             <input
               type="text"
@@ -95,13 +96,13 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all text-sm md:text-base"
-              placeholder="Nam Do Van"
+              placeholder="Do Van Nam"
               required
             />
           </div>
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-              Email Address
+              {labels.emailAddress}
             </label>
             <input
               type="email"
@@ -117,7 +118,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
 
         <div>
           <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-            Your Message
+            {labels.message}
           </label>
           <textarea
             id="message"
@@ -125,7 +126,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
             className="w-full px-4 md:px-5 py-3 md:py-3.5 bg-secondary border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none transition-all resize-none text-sm md:text-base"
-            placeholder="Write your message here..."
+            placeholder={labels.messagePlaceholder}
             required
           />
         </div>
@@ -135,7 +136,7 @@ export function ContactSection({ data = contactData }: ContactSectionProps) {
           className="flex items-center justify-center gap-2 w-full md:w-auto px-6 md:px-8 py-3 md:py-3.5 bg-accent text-accent-foreground rounded-xl font-medium hover:shadow-lg hover:shadow-accent/20 hover:-translate-y-0.5 transition-all text-sm md:text-base"
         >
           <Send className="w-4 h-4" />
-          Send Message
+          {labels.send}
         </button>
       </form>
     </div>

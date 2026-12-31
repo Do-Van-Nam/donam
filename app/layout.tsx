@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { LanguageProvider } from '@/lib/i18n'
 import './globals.css'
 
-const poppins = Poppins({ 
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-poppins'
 });
 
 export const metadata: Metadata = {
-  title: 'Nam Do Van - Flutter Developer',
-  description: 'Portfolio of Nam Do Van, a Flutter Developer specializing in modern mobile technologies',
+  title: 'Do Van Nam - Flutter Developer',
+  description: 'Portfolio of Do Van Nam (Đỗ Văn Nam), a Flutter Developer building cross-platform mobile applications',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -40,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${poppins.className} font-sans antialiased`}>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>
     </html>

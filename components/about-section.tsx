@@ -1,5 +1,5 @@
 import { PenTool, Code, Smartphone, Zap, Heart } from 'lucide-react'
-import { aboutData } from '@/lib/portfolio-data'
+import { aboutData, portfolioContent } from '@/lib/portfolio-data'
 
 const iconMap = {
   Code,
@@ -10,14 +10,15 @@ const iconMap = {
 
 interface AboutSectionProps {
   data?: typeof aboutData
+  labels?: (typeof portfolioContent)['vi']['ui']['about']
 }
 
-export function AboutSection({ data = aboutData }: AboutSectionProps) {
+export function AboutSection({ data = aboutData, labels = portfolioContent.vi.ui.about }: AboutSectionProps) {
   return (
     <div className="space-y-8 md:space-y-10">
       {/* Career Objective */}
       <div>
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Giới thiệu</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">{labels.heading}</h2>
         <div className="w-10 h-1 bg-accent rounded-full mb-6" />
         <div className="space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed">
           {data.description.map((paragraph, index) => (
@@ -28,7 +29,7 @@ export function AboutSection({ data = aboutData }: AboutSectionProps) {
 
       {/* Skills */}
       <div>
-        <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Kỹ năng</h3>
+        <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{labels.skills}</h3>
         <div className="flex flex-wrap gap-2 md:gap-3">
           {data.skills.map((skill, index) => (
             <span
@@ -41,7 +42,7 @@ export function AboutSection({ data = aboutData }: AboutSectionProps) {
         </div>
         {data.softSkills.length > 0 && (
           <div className="mt-4">
-            <h4 className="text-sm md:text-base font-semibold text-foreground mb-3">Kỹ năng mềm</h4>
+            <h4 className="text-sm md:text-base font-semibold text-foreground mb-3">{labels.softSkills}</h4>
             <div className="flex flex-wrap gap-2 md:gap-3">
               {data.softSkills.map((skill, index) => (
                 <span
@@ -58,7 +59,7 @@ export function AboutSection({ data = aboutData }: AboutSectionProps) {
 
       {/* What I'm Doing */}
       <div>
-        <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Những gì tôi làm</h3>
+        <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{labels.services}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
           {data.services.map((service, index) => {
             const IconComponent = iconMap[service.icon as keyof typeof iconMap]
@@ -83,7 +84,7 @@ export function AboutSection({ data = aboutData }: AboutSectionProps) {
       {/* Hobbies */}
       {data.hobbies.length > 0 && (
         <div>
-          <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">Sở thích</h3>
+          <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{labels.hobbies}</h3>
           <div className="flex flex-wrap gap-2 md:gap-3">
             {data.hobbies.map((hobby, index) => (
               <span

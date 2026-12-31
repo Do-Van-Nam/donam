@@ -1,12 +1,13 @@
 import { Mail, Phone, Calendar, MapPin } from 'lucide-react'
 import { Github, Facebook } from 'lucide-react'
-import { profileData } from '@/lib/portfolio-data'
+import { profileData, portfolioContent } from '@/lib/portfolio-data'
 
 interface ProfileSidebarProps {
   data?: typeof profileData
+  labels?: (typeof portfolioContent)['vi']['ui']['profile']
 }
 
-export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
+export function ProfileSidebar({ data = profileData, labels = portfolioContent.vi.ui.profile }: ProfileSidebarProps) {
   return (
     <aside className="w-full lg:w-80 bg-card rounded-2xl border border-border p-4 md:p-6 lg:sticky lg:top-8 h-fit">
       {/* Profile Image */}
@@ -38,7 +39,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <Mail className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Email</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">{labels.email}</p>
             <a
               href={`mailto:${data.email}`}
               className="text-sm text-foreground hover:text-accent transition-colors break-all"
@@ -53,7 +54,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <Phone className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Phone</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">{labels.phone}</p>
             <a
               href={`tel:${data.phone.replace(/\s/g, '')}`}
               className="text-sm text-foreground hover:text-accent transition-colors"
@@ -68,7 +69,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <Calendar className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Birthday</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">{labels.birthday}</p>
             <p className="text-sm text-foreground">{data.birthday}</p>
           </div>
         </div>
@@ -78,7 +79,7 @@ export function ProfileSidebar({ data = profileData }: ProfileSidebarProps) {
             <MapPin className="w-5 h-5 text-accent" />
           </div>
           <div className="flex-1">
-            <p className="text-xs text-muted-foreground uppercase mb-1">Location</p>
+            <p className="text-xs text-muted-foreground uppercase mb-1">{labels.location}</p>
             <p className="text-sm text-foreground">{data.location}</p>
           </div>
         </div>
